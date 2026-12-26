@@ -1,182 +1,261 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FinAdvisor</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinAdvisor</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
 </head>
 <body>
 
-  <!-- Login / Register Screen -->
-  <div id="authScreen" class="auth-wrap" hidden>
-    <div class="card auth-box">
-      <h1 class="brand">FinAdvisor</h1>
-      <p id="authTitle" class="muted">Sign in to your account</p>
-
-      <form id="authForm">
-        <div id="nameGroup" class="field" hidden>
-          <label>Full Name</label>
-          <input id="authName" type="text" placeholder="Your name">
-        </div>
-        <div class="field">
-          <label>Email</label>
-          <input id="authEmail" type="email" required placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label>Password</label>
-          <input id="authPassword" type="password" required minlength="3" placeholder="Password">
-        </div>
-        <p id="authError" class="error"></p>
-        <button id="authSubmit" class="btn primary full" type="submit">Sign In</button>
-      </form>
-
-      <p class="center muted" style="margin-top:14px">
-        <span id="authSwitchLabel">New here?</span>
-        <button type="button" id="toggleAuthBtn" class="link-btn">Create Account</button>
-      </p>
-
-      <div class="demo-box">
-        <strong>Default Accounts:</strong><br>
-        Client: <code>salman@gmail.com</code> / <code>mkk</code>
-        <button type="button" class="btn small" onclick="fillLogin('salman@gmail.com','mkk')">Fill</button><br>
-        Admin: <code>admin@gmail.com</code> / <code>mjk</code>
-        <button type="button" class="btn small" onclick="fillLogin('admin@gmail.com','mjk')">Fill</button>
-      </div>
+<!-- Login / Register Screen -->
+<div id="authScreen" class="auth-screen" hidden>
+<div class="auth-card">
+  <div class="auth-brand">
+    <span class="brand-mark"><svg viewBox="0 0 28 28" fill="none"><path d="M6 20V12m7 8V8m7 12V4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="m17 4 3-1 3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <span>FinAdvisor<span class="brand-dot">.</span></span>
+  </div>
+  <div class="eyebrow" id="authEyebrow">WELCOME BACK</div>
+  <h1 id="authTitle">Sign in to your workspace</h1>
+  <p class="auth-sub">Connected to your Node.js &amp; MongoDB backend.</p>
+  <form id="authForm">
+    <label class="field" id="authNameWrap" hidden>
+      Full name
+      <input id="authName" maxlength="60" placeholder="e.g. Salman Khan">
+    </label>
+    <label class="field">
+      Email address
+      <input id="authEmail" type="email" required placeholder="you@example.com">
+    </label>
+    <label class="field">
+      Password
+      <input id="authPassword" type="password" required minlength="3" placeholder="Enter your password">
+    </label>
+    <p class="form-error" id="authError"></p>
+    <button class="button primary auth-submit" type="submit" id="authSubmitBtn">Sign in</button>
+  </form>
+  <p class="auth-switch" id="authSwitchText">
+    New here? <button type="button" class="text-link inline-link" id="authToggleMode">Create an account</button>
+  </p>
+  <div class="auth-demo-box">
+    <strong>Default Accounts</strong>
+    <div class="auth-demo-row">
+      <span>Client: <code>salman@gmail.com</code> / <code>mkk</code></span>
+      <button type="button" class="mini-fill" data-fill-email="salman@gmail.com" data-fill-pass="mkk">Fill</button>
+    </div>
+    <div class="auth-demo-row">
+      <span>Admin: <code>admin@gmail.com</code> / <code>mjk</code></span>
+      <button type="button" class="mini-fill" data-fill-email="admin@gmail.com" data-fill-pass="mjk">Fill</button>
     </div>
   </div>
+</div>
+</div>
 
-  <!-- Main App -->
-  <div id="appScreen" hidden>
-    <header class="navbar">
-      <div class="nav-left">
-        <strong class="brand">FinAdvisor</strong>
-        <nav id="navLinks" class="nav-links"></nav>
-      </div>
-      <div class="nav-right">
-        <span id="userLabel" class="muted"></span>
-        <button class="btn small" onclick="logout()">Sign Out</button>
-      </div>
-    </header>
-
-    <main class="container">
-      <div class="page-top">
-        <h2 id="pageTitle">Overview</h2>
-        <div class="top-controls">
-          <input type="month" id="monthPicker">
-          <button id="addTxBtn" class="btn primary" onclick="openTxModal()">+ Add Transaction</button>
-          <button id="addGoalBtn" class="btn primary" onclick="openGoalModal()" hidden>+ Add Goal</button>
-        </div>
-      </div>
-
-      <div id="content"></div>
-    </main>
+<!-- Main App Layout -->
+<div class="app-shell" id="appShell" hidden>
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#overview">
+    <span class="brand-mark"><svg viewBox="0 0 28 28" fill="none"><path d="M6 20V12m7 8V8m7 12V4" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="m17 4 3-1 3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    FinAdvisor<span class="brand-dot">.</span>
+  </a>
+  <div class="workspace-label">
+    <span class="workspace-icon" id="workspaceIcon">P</span>
+    <div><span id="workspaceTitle">Personal workspace</span><small>Synced with MongoDB</small></div>
   </div>
 
-  <!-- Add / Edit Transaction Modal -->
-  <dialog id="txDialog" class="modal">
-    <form id="txForm">
-      <h3 id="txModalTitle">Add Transaction</h3>
-      <input type="hidden" id="txId">
-      <div class="field">
-        <label>Type</label>
-        <select id="txType" onchange="updateCategoryOptions()">
-          <option value="expense">Expense</option>
-          <option value="income">Income</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Description</label>
-        <input id="txTitle" required placeholder="e.g. Groceries">
-      </div>
-      <div class="field">
-        <label>Amount (PKR)</label>
-        <input id="txAmount" type="number" step="0.01" min="0.01" required>
-      </div>
-      <div class="field">
-        <label>Category</label>
-        <select id="txCategory"></select>
-      </div>
-      <div class="field">
-        <label>Date</label>
-        <input id="txDate" type="date" required>
-      </div>
-      <div class="modal-btns">
-        <button type="button" class="btn" onclick="txDialog.close()">Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
-      </div>
-    </form>
-  </dialog>
+  <p class="nav-label">WORKSPACE</p>
+  <nav class="main-nav">
+    <a href="#overview" data-route="overview"><span data-icon="grid"></span>Overview</a>
+    <a href="#transactions" data-route="transactions"><span data-icon="arrows"></span>Transactions</a>
+    <a href="#budgets" data-route="budgets"><span data-icon="wallet"></span>Budgets</a>
+    <a href="#goals" data-route="goals"><span data-icon="target"></span>Goals</a>
+    <a href="#reports" data-route="reports"><span data-icon="chart"></span>Reports</a>
+  </nav>
 
-  <!-- Set Budget Modal -->
-  <dialog id="budgetDialog" class="modal">
-    <form id="budgetForm">
-      <h3>Set Monthly Budget</h3>
-      <div class="field">
-        <label>Category</label>
-        <select id="budgetCat">
-          <option>Food</option>
-          <option>Transport</option>
-          <option>Bills</option>
-          <option>Shopping</option>
-          <option>Other</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Limit (PKR)</label>
-        <input id="budgetAmt" type="number" step="0.01" min="0" required>
-      </div>
-      <div class="modal-btns">
-        <button type="button" class="btn" onclick="budgetDialog.close()">Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
-      </div>
-    </form>
-  </dialog>
+  <div id="adminNavSection" hidden>
+    <p class="nav-label tools-label">ADMINISTRATION</p>
+    <nav class="main-nav">
+      <a href="#admin-overview" data-route="admin-overview"><span data-icon="shield"></span>Admin Overview</a>
+      <a href="#admin-users" data-route="admin-users"><span data-icon="users"></span>Users</a>
+      <a href="#admin-activity" data-route="admin-activity"><span data-icon="activity"></span>Activity Log</a>
+      <a href="#admin-report" data-route="admin-report"><span data-icon="chart"></span>System Report</a>
+    </nav>
+  </div>
 
-  <!-- Add Goal Modal -->
-  <dialog id="goalDialog" class="modal">
-    <form id="goalForm">
-      <h3>Add Financial Goal</h3>
-      <div class="field">
-        <label>Goal Type</label>
-        <select id="goalType">
-          <option value="saving">Saving</option>
-          <option value="limit spending">Limit Spending</option>
-        </select>
-      </div>
-      <div class="field">
-        <label>Category / Name</label>
-        <input id="goalCat" placeholder="e.g. Emergency Fund">
-      </div>
-      <div class="field">
-        <label>Target Amount (PKR)</label>
-        <input id="goalAmt" type="number" step="0.01" min="0.01" required>
-      </div>
-      <div class="field">
-        <label>Deadline</label>
-        <input id="goalDeadline" type="date" required>
-      </div>
-      <div class="modal-btns">
-        <button type="button" class="btn" onclick="goalDialog.close()">Cancel</button>
-        <button type="submit" class="btn primary">Save</button>
-      </div>
-    </form>
-  </dialog>
+  <p class="nav-label tools-label">ACCOUNT</p>
+  <nav class="main-nav">
+    <a href="#settings" data-route="settings"><span data-icon="settings"></span>Settings</a>
+  </nav>
 
-  <!-- Report Preview Modal -->
-  <dialog id="reportDialog" class="modal report-modal">
-    <div class="page-top" style="margin-bottom:10px">
-      <h3>Monthly Financial Report</h3>
+  <div class="sidebar-bottom">
+    <div class="sidebar-note">
+      <span class="note-icon" data-icon="leaf"></span>
+      <h3>Small steps.<br>Better money habits.</h3>
+      <p>A little planning today goes a long way.</p>
+      <a href="#budgets">Plan your budget <span data-icon="arrow"></span></a>
+    </div>
+    <a class="profile-link" href="#settings">
+      <span class="avatar" id="sidebarAvatar">U</span>
+      <div><strong id="sidebarName">User</strong><small id="sidebarRole">Client account</small></div>
+      <span data-icon="chevron"></span>
+    </a>
+  </div>
+</aside>
+
+<button class="sidebar-backdrop" id="sidebarBackdrop" hidden></button>
+
+<div class="main-shell">
+  <header class="topbar">
+    <div class="breadcrumb">
+      <button class="icon-button mobile-menu" id="menuButton"><span data-icon="menu"></span></button>
+      <span class="breadcrumb-home" data-icon="home"></span>
+      <span class="breadcrumb-workspace" id="breadcrumbWorkspace">Personal workspace</span>
+      <span class="breadcrumb-slash">/</span>
+      <strong id="breadcrumbPage">Overview</strong>
+    </div>
+    <div class="topbar-actions">
+      <span class="demo-label"><span></span> MongoDB Connected</span>
+      <span class="topbar-divider"></span>
+      <button class="icon-button" id="logoutButton" title="Sign out"><span data-icon="logout"></span></button>
+      <a class="avatar top-avatar" href="#settings" id="topAvatar">U</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-heading">
       <div>
-        <button class="btn small primary" onclick="reportFrame.contentWindow.print()">Print / PDF</button>
-        <button class="btn small" onclick="reportDialog.close()">Close</button>
+        <div class="eyebrow" id="pageEyebrow">THE BIG PICTURE</div>
+        <h1 id="pageTitle">Your money, at a glance.</h1>
+        <p id="pageSubtitle">A little clarity for your everyday financial decisions.</p>
+      </div>
+      <div class="heading-actions">
+        <label class="month-picker"><span data-icon="calendar"></span><input type="month" id="monthPicker"></label>
+        <button class="button primary" id="addTransaction"><span data-icon="plus"></span>Add transaction</button>
+        <button class="button primary" id="addGoalBtn" hidden><span data-icon="plus"></span>Add goal</button>
       </div>
     </div>
-    <iframe id="reportFrame" class="report-frame"></iframe>
-  </dialog>
+    <div id="pageContent"></div>
+    <footer class="page-footer">
+      <span><span class="status-dot"></span><span id="storageStatus">Connected to Node.js + MongoDB backend</span></span>
+      <span>FinAdvisor · Node.js + MongoDB</span>
+    </footer>
+  </main>
+</div>
+</div>
 
-  <div id="toast" class="toast" hidden></div>
+<!-- Add / Edit Transaction Modal -->
+<dialog id="transactionDialog" class="modal">
+<form id="transactionForm">
+  <div class="modal-heading">
+    <div><div class="eyebrow">TRANSACTION</div><h2 id="transactionDialogTitle">Add a transaction</h2></div>
+    <button class="icon-button" type="button" data-close-dialog><span data-icon="close"></span></button>
+  </div>
+  <input type="hidden" id="transactionId">
+  <div class="type-toggle">
+    <label><input type="radio" name="type" value="expense" checked><span><span data-icon="arrowUp"></span>Expense</span></label>
+    <label><input type="radio" name="type" value="income"><span><span data-icon="down"></span>Income</span></label>
+  </div>
+  <label class="field">Description<input id="transactionTitle" placeholder="e.g. Weekly groceries" required maxlength="80"></label>
+  <div class="form-row">
+    <label class="field">Amount (PKR)<input id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required></label>
+    <label class="field">Date<input id="transactionDate" type="date" required></label>
+  </div>
+  <label class="field">Category<select id="transactionCategory" required></select></label>
+  <p class="form-error" id="transactionError"></p>
+  <div class="modal-actions">
+    <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+    <button class="button primary" type="submit" id="transactionSubmit">Save transaction</button>
+  </div>
+</form>
+</dialog>
 
-  <script src="app.js"></script>
+<!-- Set Budget Modal -->
+<dialog id="budgetDialog" class="modal compact-modal">
+<form id="budgetForm">
+  <div class="modal-heading">
+    <div><div class="eyebrow">BUDGET</div><h2>Set a monthly budget</h2></div>
+    <button class="icon-button" type="button" data-close-dialog><span data-icon="close"></span></button>
+  </div>
+  <label class="field">Category<select id="budgetCategory" required></select></label>
+  <label class="field">Monthly limit (PKR)<input id="budgetAmount" type="number" min="0" step="0.01" required></label>
+  <p class="form-error" id="budgetError"></p>
+  <div class="modal-actions">
+    <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+    <button class="button primary" type="submit">Save budget</button>
+  </div>
+</form>
+</dialog>
+
+<!-- Add Goal Modal -->
+<dialog id="goalDialog" class="modal compact-modal">
+<form id="goalForm">
+  <div class="modal-heading">
+    <div><div class="eyebrow">GOAL</div><h2>Set a financial goal</h2></div>
+    <button class="icon-button" type="button" data-close-dialog><span data-icon="close"></span></button>
+  </div>
+  <label class="field">Goal type
+    <select id="goalType" required>
+      <option value="saving">Saving target</option>
+      <option value="limit spending">Limit spending</option>
+    </select>
+  </label>
+  <label class="field">Category or label<input id="goalCategory" maxlength="60" placeholder="e.g. Emergency Fund"></label>
+  <div class="form-row">
+    <label class="field">Target amount (PKR)<input id="goalAmount" type="number" min="0.01" step="0.01" required></label>
+    <label class="field">Deadline<input id="goalDeadline" type="date" required></label>
+  </div>
+  <p class="form-error" id="goalError"></p>
+  <div class="modal-actions">
+    <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+    <button class="button primary" type="submit">Save goal</button>
+  </div>
+</form>
+</dialog>
+
+<!-- Admin Delete Client Modal -->
+<dialog id="deleteUserDialog" class="modal compact-modal">
+<form id="deleteUserForm">
+  <div class="modal-heading">
+    <div><div class="eyebrow">ADMIN</div><h2>Delete client account</h2></div>
+    <button class="icon-button" type="button" data-close-dialog><span data-icon="close"></span></button>
+  </div>
+  <label class="field">Client email<input id="deleteClientEmail" readonly></label>
+  <label class="field">Admin password<input id="deleteAdminPassword" type="password" required placeholder="Confirm your password"></label>
+  <p class="form-error" id="deleteUserError"></p>
+  <div class="modal-actions">
+    <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+    <button class="button danger" type="submit">Delete client</button>
+  </div>
+</form>
+</dialog>
+
+<!-- Printable Monthly Report Modal -->
+<dialog id="reportDialog" class="modal report-modal">
+  <div class="modal-heading">
+    <div><div class="eyebrow">MONTHLY STATEMENT</div><h2 id="reportDialogTitle">Financial Report</h2></div>
+    <div style="display:flex;gap:8px">
+      <button class="button secondary" type="button" id="printReportBtn"><span data-icon="printer"></span>Print / Save PDF</button>
+      <button class="icon-button" type="button" data-close-dialog><span data-icon="close"></span></button>
+    </div>
+  </div>
+  <iframe id="reportFrame" class="report-frame" title="Monthly financial report"></iframe>
+</dialog>
+
+<!-- Simple Confirmation Modal -->
+<dialog id="confirmDialog" class="modal compact-modal">
+  <div class="modal-heading">
+    <h2 id="confirmTitle">Confirm</h2>
+    <button class="icon-button" type="button" data-close-dialog><span data-icon="close"></span></button>
+  </div>
+  <p class="muted" id="confirmMessage"></p>
+  <div class="modal-actions">
+    <button class="button secondary" type="button" data-close-dialog>Cancel</button>
+    <button class="button danger" id="confirmAction">Confirm</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
 </body>
 </html>
