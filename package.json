@@ -1,0 +1,14 @@
+{
+  "name": "finadvisor-integrated",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FinAdvisor personal finance app (Node.js + Express + MongoDB)",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "mongodb": "^6.12.0"
+  }
+}
