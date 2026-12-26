@@ -1,0 +1,7 @@
+target/
+.idea/
+*.log
+database.db-wal
+database.db-shm
+run.ps1
+run.bat

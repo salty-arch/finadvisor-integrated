@@ -1,0 +1,5 @@
+target/
+.idea/
+*.log
+database.db-wal
+database.db-shm
